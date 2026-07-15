@@ -1,0 +1,7 @@
+package com.beageek.notesapp;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class NoteTest {
+
+}
