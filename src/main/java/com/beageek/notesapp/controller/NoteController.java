@@ -2,7 +2,9 @@ package com.beageek.notesapp.controller;
 
 import com.beageek.notesapp.entity.Note;
 import com.beageek.notesapp.service.NoteService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -17,12 +19,27 @@ public class NoteController {
 
 
     @PostMapping
-    public Note createNote(@RequestBody Note note) {
+    public Note createNote(@Valid @RequestBody Note note) {
         return noteService.createNote(note);
     }
 
     @GetMapping
     public List<Note> getAllNotes() {
-        return noteService.findAll();
+        return noteService.getAllNotes();
+    }
+
+    @GetMapping("/{id}")
+    public Note getNoteById(@PathVariable Long id) {
+        return noteService.getNote(id);
+    }
+
+    @PutMapping("/{id}")
+    public Note updateNote(@PathVariable Long id, @Valid @RequestBody Note note) {
+        return noteService.updateNote(id, note);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteNote(@PathVariable Long id) {
+        noteService.deleteNote(id);
     }
 }
